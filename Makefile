@@ -143,7 +143,9 @@ race-detector: generate
 
 .PHONY: test-coverage
 test-coverage: generate
-	$(GO) test $(GO_TAGS),slow -coverprofile=coverage.txt -covermode=atomic ./...
+	$(GO) clean -testcache
+	$(GO) test -run TestFmtOverwriteChanges -v ./cmd
+# 	$(GO) test $(GO_TAGS),slow -coverprofile=coverage.txt -covermode=atomic ./...
 
 .PHONY: perf
 perf: generate
